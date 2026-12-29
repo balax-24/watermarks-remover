@@ -44,3 +44,9 @@ def test_core_image_installs_every_advertised_tool():
     # c2patool is not an apt package: it is fetched and installed separately, so
     # the loop above would keep passing if that step disappeared.
     assert "/usr/local/bin/c2patool" in dockerfile
+
+
+def test_core_image_upgrades_base_packages():
+    dockerfile = (ROOT / "service" / "Dockerfile").read_text(encoding="utf-8")
+    assert "apt-get upgrade -y" in dockerfile
+

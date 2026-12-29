@@ -32,6 +32,7 @@ ARG C2PATOOL_SHA256
 ARG VERSION
 
 RUN apt-get update \
+    && apt-get upgrade -y --no-install-recommends \
     && apt-get install -y --no-install-recommends \
         ca-certificates \
         curl \
